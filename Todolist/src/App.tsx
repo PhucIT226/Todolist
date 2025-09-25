@@ -6,24 +6,25 @@ import TodoList from "./componets/Todolist/Todolist";
 
 const App: React.FC = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
+  const API_URL = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     axios
-      .get<Todo[]>("http://localhost:8080/api/todo")
+      .get<Todo[]>(API_URL)
       .then((res) => setTodos(res.data))
       .catch((err) => console.error(err));
   }, []);
 
   const addTodo = (title: string) => {
     axios
-      .post<Todo>("http://localhost:8080/api/todo/create", { title })
+      .post<Todo>(`${API_URL}/create`, { title })
       .then((res) => setTodos((prev) => [...prev, res.data]))
       .catch((err) => console.error(err));
   };
 
   const toggleTodo = (todo: Todo) => {
     axios
-      .put<Todo>(`http://localhost:8080/api/todo/${todo._id}`, {
+      .put<Todo>(`${API_URL}/${todo._id}`, {
         completed: !todo.completed,
       })
       .then((res) =>
@@ -34,7 +35,7 @@ const App: React.FC = () => {
 
   const deleteTodo = (id: string) => {
     axios
-      .delete(`http://localhost:8080/api/todo/${id}`)
+      .delete(`${API_URL}/${id}`)
       .then(() => setTodos((prev) => prev.filter((t) => t._id !== id)))
       .catch((err) => console.error(err));
   };
